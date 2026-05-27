@@ -1,44 +1,35 @@
-# Генератор QR-кодов
+# QR
 
-Внутренний статический генератор брендовых QR-кодов для дизайнерской команды.
+QR code generator Flowwow
 
-## Возможности
+## Features
 
-- генерация QR-кода только по ссылке;
-- ручная настройка цвета, фона, узора, углов и центров углов;
-- выбор брендового логотипа из папки `logo`, загрузка своего SVG/PNG/JPEG/WebP или режим без логотипа;
-- экспорт в SVG и PNG;
-- сохранение последних настроек в браузере через `localStorage`;
-- полностью frontend-only, без бэкэнда.
+- QR code generation from URL
 
-## Запуск
+- Manual customization of color, background, pattern, corners and corner centers
+
+- Custom logo upload: SVG, PNG, JPEG or WebP
+
+- No-logo mode
+
+- SVG and PNG export
+
+- Saves latest settings in the browser using `localStorage`
+
+
+## Stack
+
+- React
+
+- qr-code-styling
+
+- Vercel
+
+## Development
 
 ```bash
+
 npm install
+
 npm run dev
 ```
-
-## Проверка
-
-```bash
-npm test
-npm run build
-```
-
-## Деплой на GitHub Pages
-
-В репозитории уже есть GitHub Actions workflow `.github/workflows/pages.yml`.
-После пуша в ветку `main` GitHub сам установит зависимости, прогонит тесты, соберет `dist` и опубликует сайт на GitHub Pages.
-
-1. Создайте GitHub-репозиторий.
-2. Запушьте проект в ветку `main`.
-3. В настройках репозитория откройте `Settings -> Pages`.
-4. В `Build and deployment` выберите `GitHub Actions`.
-
-Локальный ручной деплой через `gh-pages` тоже доступен:
-
-```bash
-npm run deploy
-```
-
-Сайт содержит `noindex,nofollow`, но это не авторизация. Доступ ограничивается только тем, кому известна ссылка.
