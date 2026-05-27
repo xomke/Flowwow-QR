@@ -27,9 +27,15 @@ npm run build
 
 ## Деплой на GitHub Pages
 
-1. Создайте GitHub-репозиторий и запушьте проект.
-2. Убедитесь, что в `package.json` поле `homepage` подходит для проекта. Сейчас стоит `"."`, чтобы сборка работала из любой подпапки.
-3. Выполните:
+В репозитории уже есть GitHub Actions workflow `.github/workflows/pages.yml`.
+После пуша в ветку `main` GitHub сам установит зависимости, прогонит тесты, соберет `dist` и опубликует сайт на GitHub Pages.
+
+1. Создайте GitHub-репозиторий.
+2. Запушьте проект в ветку `main`.
+3. В настройках репозитория откройте `Settings -> Pages`.
+4. В `Build and deployment` выберите `GitHub Actions`.
+
+Локальный ручной деплой через `gh-pages` тоже доступен:
 
 ```bash
 npm run deploy
