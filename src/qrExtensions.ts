@@ -432,17 +432,17 @@ export function heartShapePath(x: number, y: number, size: number) {
 }
 
 export function clusterShapePath(x: number, y: number, size: number) {
-  const radius = size * 0.22;
+  const radius = size * 0.205;
   const centers = [
-    [0.2, 0.2],
-    [0.5, 0.18],
-    [0.8, 0.2],
-    [0.18, 0.5],
+    [0.21, 0.21],
+    [0.5, 0.21],
+    [0.79, 0.21],
+    [0.21, 0.5],
     [0.5, 0.5],
-    [0.82, 0.5],
-    [0.2, 0.8],
-    [0.5, 0.82],
-    [0.8, 0.8],
+    [0.79, 0.5],
+    [0.21, 0.79],
+    [0.5, 0.79],
+    [0.79, 0.79],
   ];
 
   return centers

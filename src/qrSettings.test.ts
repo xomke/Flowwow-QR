@@ -52,6 +52,8 @@ describe("buildQrOptions", () => {
     expect(DEFAULT_SETTINGS.dotType).toBe("square");
     expect(DEFAULT_SETTINGS.cornerSquareType).toBe("drop-up-soft");
     expect(DEFAULT_SETTINGS.cornerDotType).toBe("cluster");
+    expect(DEFAULT_SETTINGS.logoSize).toBe(0.34);
+    expect(DEFAULT_SETTINGS.logoMargin).toBe(10);
     expect(DEFAULT_SETTINGS.logoId).toBe(DEFAULT_LOGO_ID);
     expect(options.dotsOptions?.color).toBe("#370B27");
     expect(options.backgroundOptions?.color).toBe("#FFFFFF");
@@ -157,7 +159,7 @@ describe("custom shape paths", () => {
     expect(cornerDotShapePath("drop-up", 0, 0, 70)).toContain("M 70 70");
     expect(cornerDotShapePath("drop-up-soft", 0, 0, 70)).toContain("M 70 70 H 21");
     expect(cornerDotShapePath("drop-corner", 0, 0, 70)).toContain("V 70");
-    expect(clusterShapePath(0, 0, 70)).toContain("A 15.4 15.4");
+    expect(clusterShapePath(0, 0, 70)).toContain("A 14.35 14.35");
   });
 
   it("builds a centered compact heart path", () => {
