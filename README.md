@@ -6,15 +6,12 @@ QR code generator Flowwow
 
 - QR code generation from URL
 
-- Manual customization of color, background, pattern, corners and corner centers
+- Direction presets for Flowwow, School, Couriers and Seller
 
-- Custom logo upload: SVG, PNG, JPEG or WebP
-
-- No-logo mode
+- Built-in logo selection when a preset has multiple logos
 
 - SVG and PNG export
 
-- Saves latest settings in the browser using `localStorage`
 
 
 ## Stack

@@ -1,53 +1,12 @@
 import type { Options } from "qr-code-styling";
-import logoColor5 from "../logo/Color=Color5.png";
-import logoCoralOnPink from "../logo/Color=Coral on Pink.png";
-import logoPinkOnPurpur from "../logo/Color=Pink on Purpur.svg";
-import logoPurpurOnPink from "../logo/Color=Purpur on Pink.svg";
 
-export type DotType =
-  | "square"
-  | "rounded"
-  | "dots"
-  | "classy"
-  | "classy-rounded"
-  | "extra-rounded";
-
-export type BaseCornerSquareType = "square" | "dot" | "extra-rounded";
-export type BaseCornerDotType = "square" | "dot";
-export type CustomCornerSquareType =
-  | "rounded-small"
-  | "rounded-medium"
-  | "rounded-large"
-  | "leaf-left"
-  | "leaf-right"
-  | "soft-square"
-  | "drop-square"
-  | "drop-soft"
-  | "drop-left"
-  | "drop-left-soft"
-  | "drop-up-soft"
-  | "drop-corner"
-  | "soft-corner";
-export type CustomCornerDotType =
-  | "soft-square"
-  | "drop"
-  | "drop-soft"
-  | "drop-left"
-  | "drop-left-soft"
-  | "drop-up"
-  | "drop-up-soft"
-  | "drop-corner"
-  | "leaf"
-  | "heart"
-  | "cluster";
-export type CornerSquareType = BaseCornerSquareType | CustomCornerSquareType;
-export type CornerDotType = BaseCornerDotType | CustomCornerDotType;
-export type LogoMode = "library" | "uploaded" | "none";
+export type LogoMode = "library" | "none";
 
 export type LogoAsset = {
   id: string;
   name: string;
   src: string;
+  presetId: string;
 };
 
 export type QrSettings = {
@@ -56,12 +15,8 @@ export type QrSettings = {
   foregroundColor: string;
   backgroundColor: string;
   transparentBackground: boolean;
-  dotType: DotType;
-  cornerSquareType: CornerSquareType;
-  cornerDotType: CornerDotType;
   logoMode: LogoMode;
   logoId: string;
-  logoDataUrl?: string;
   logoSize: number;
   logoMargin: number;
   exportSize: number;
@@ -69,126 +24,102 @@ export type QrSettings = {
 
 export type BrandPreset = Pick<
   QrSettings,
-  | "presetId"
-  | "foregroundColor"
-  | "backgroundColor"
-  | "transparentBackground"
-  | "dotType"
-  | "cornerSquareType"
-  | "cornerDotType"
-  | "logoSize"
-  | "logoMargin"
+  "presetId" | "foregroundColor" | "backgroundColor" | "transparentBackground" | "logoSize" | "logoMargin"
 > & {
   name: string;
   accentColor: string;
+  logoIds: string[];
 };
 
-export const DEFAULT_LOGO_ID = "coral-on-pink";
+type LogoModuleMap = Record<string, string>;
+
 export const QR_DATA_MAX_BYTES = 1200;
+export const DEFAULT_QR_URL = "https://flowwow.com/";
+export const BRAND_LOGO_SIZE = 0.34;
+export const BRAND_LOGO_MARGIN = 10;
 
-const ACTIVE_CORNER_SQUARE_TYPES: CornerSquareType[] = [
-  "square",
-  "rounded-medium",
-  "rounded-large",
-  "extra-rounded",
-  "dot",
-  "soft-corner",
-  "drop-square",
-  "drop-soft",
-  "drop-left",
-  "drop-left-soft",
-  "leaf-left",
-  "drop-up-soft",
-];
-const ACTIVE_CORNER_DOT_TYPES: CornerDotType[] = [
-  "square",
-  "dot",
-  "soft-square",
-  "drop",
-  "drop-soft",
-  "drop-left",
-  "drop-left-soft",
-  "drop-up",
-  "drop-up-soft",
-  "drop-corner",
-  "heart",
-  "cluster",
-];
+const logoModules = import.meta.glob("../logo/**/*.{png,svg,jpg,jpeg,webp}", {
+  eager: true,
+  import: "default",
+  query: "?url",
+}) as LogoModuleMap;
 
-export const LOGO_ASSETS: LogoAsset[] = [
+const PRESET_META = [
   {
-    id: DEFAULT_LOGO_ID,
-    name: "Коралл на розовом",
-    src: logoCoralOnPink,
-  },
-  {
-    id: "purpur-on-pink",
-    name: "Пурпур на розовом",
-    src: logoPurpurOnPink,
-  },
-  {
-    id: "pink-on-purpur",
-    name: "Розовый на пурпурном",
-    src: logoPinkOnPurpur,
-  },
-  {
-    id: "color-5",
-    name: "Вариант 5",
-    src: logoColor5,
-  },
-];
-
-export const PRESETS: BrandPreset[] = [
-  {
-    presetId: "product-classic",
-    name: "Классический",
+    presetId: "main",
+    folder: "main",
+    name: "Флаувау",
     foregroundColor: "370B27",
     backgroundColor: "FFFFFF",
     transparentBackground: false,
-    dotType: "square",
-    cornerSquareType: "drop-up-soft",
-    cornerDotType: "cluster",
-    logoSize: 0.34,
-    logoMargin: 10,
+    logoSize: BRAND_LOGO_SIZE,
+    logoMargin: BRAND_LOGO_MARGIN,
     accentColor: "#ff705f",
   },
   {
-    presetId: "soft-signal",
-    name: "Мягкий",
+    presetId: "school",
+    folder: "School",
+    name: "Школа",
     foregroundColor: "370B27",
     backgroundColor: "FFFFFF",
     transparentBackground: false,
-    dotType: "rounded",
-    cornerSquareType: "extra-rounded",
-    cornerDotType: "dot",
-    logoSize: 0.3,
-    logoMargin: 12,
+    logoSize: BRAND_LOGO_SIZE,
+    logoMargin: BRAND_LOGO_MARGIN,
+    accentColor: "#7b61ff",
+  },
+  {
+    presetId: "couriers",
+    folder: "Couriers",
+    name: "Курьеры",
+    foregroundColor: "370B27",
+    backgroundColor: "FFFFFF",
+    transparentBackground: false,
+    logoSize: BRAND_LOGO_SIZE,
+    logoMargin: BRAND_LOGO_MARGIN,
     accentColor: "#2f8f83",
   },
   {
-    presetId: "studio-ink",
-    name: "Студийный",
+    presetId: "seller",
+    folder: "Seller",
+    name: "Селлер",
     foregroundColor: "370B27",
     backgroundColor: "FFFFFF",
     transparentBackground: false,
-    dotType: "classy-rounded",
-    cornerSquareType: "extra-rounded",
-    cornerDotType: "square",
-    logoSize: 0.26,
-    logoMargin: 8,
+    logoSize: BRAND_LOGO_SIZE,
+    logoMargin: BRAND_LOGO_MARGIN,
     accentColor: "#4776e6",
   },
-];
+] as const;
+
+export const LOGO_ASSETS: LogoAsset[] = Object.entries(logoModules)
+  .map(([path, src]) => {
+    const match = path.match(/^\.\.\/logo\/([^/]+)\/(.+)$/);
+    const folder = match?.[1] ?? "main";
+    const fileName = match?.[2] ?? path.split("/").pop() ?? path;
+    const preset = PRESET_META.find((item) => item.folder === folder) ?? PRESET_META[0];
+
+    return {
+      id: `${preset.presetId}-${slugify(fileName)}`,
+      name: humanizeLogoName(fileName),
+      src,
+      presetId: preset.presetId,
+    };
+  })
+  .sort((first, second) => getLogoSortRank(first).localeCompare(getLogoSortRank(second)));
+
+export const PRESETS: BrandPreset[] = PRESET_META.map((preset) => ({
+  ...preset,
+  logoIds: LOGO_ASSETS.filter((logo) => logo.presetId === preset.presetId).map((logo) => logo.id),
+}));
+
+export const DEFAULT_LOGO_ID = PRESETS[0].logoIds[0] ?? LOGO_ASSETS[0]?.id ?? "";
 
 export const DEFAULT_SETTINGS: QrSettings = {
-  url: "https://flowwow.com/",
+  url: "",
   presetId: PRESETS[0].presetId,
   foregroundColor: PRESETS[0].foregroundColor,
   backgroundColor: PRESETS[0].backgroundColor,
   transparentBackground: false,
-  dotType: PRESETS[0].dotType,
-  cornerSquareType: PRESETS[0].cornerSquareType,
-  cornerDotType: PRESETS[0].cornerDotType,
   logoMode: "library",
   logoId: DEFAULT_LOGO_ID,
   logoSize: PRESETS[0].logoSize,
@@ -229,12 +160,16 @@ export function getQrDataByteLength(value: string): number {
 
 export function isQrDataLengthValid(value: string): boolean {
   const normalized = normalizeUrl(value);
-  return Boolean(normalized) && getQrDataByteLength(normalized) <= QR_DATA_MAX_BYTES;
+  return !normalized || getQrDataByteLength(normalized) <= QR_DATA_MAX_BYTES;
 }
 
 export function getSafeQrData(value: string): string {
   const normalized = normalizeUrl(value);
-  return normalized && isValidUrl(normalized) && isQrDataLengthValid(normalized) ? normalized : DEFAULT_SETTINGS.url;
+  if (!normalized) {
+    return DEFAULT_QR_URL;
+  }
+
+  return isValidUrl(normalized) && isQrDataLengthValid(normalized) ? normalized : DEFAULT_QR_URL;
 }
 
 export function applyPreset(settings: QrSettings, preset: BrandPreset): QrSettings {
@@ -244,9 +179,7 @@ export function applyPreset(settings: QrSettings, preset: BrandPreset): QrSettin
     foregroundColor: preset.foregroundColor,
     backgroundColor: preset.backgroundColor,
     transparentBackground: preset.transparentBackground,
-    dotType: preset.dotType,
-    cornerSquareType: preset.cornerSquareType,
-    cornerDotType: preset.cornerDotType,
+    logoId: getPresetDefaultLogoId(preset),
     logoSize: preset.logoSize,
     logoMargin: preset.logoMargin,
   };
@@ -266,85 +199,24 @@ export function toCssColor(value: string, fallback = "000000"): string {
   return `#${isCompleteHexColor(normalized) ? normalized : fallback}`;
 }
 
-export function normalizeCornerSquareType(value: unknown): CornerSquareType {
-  if (value === "leaf-right") {
-    return "drop-square";
-  }
-
-  if (value === "drop-corner") {
-    return "soft-corner";
-  }
-
-  if (value === "soft-square") {
-    return "rounded-medium";
-  }
-
-  if (value === "rounded-small") {
-    return "rounded-medium";
-  }
-
-  return ACTIVE_CORNER_SQUARE_TYPES.includes(value as CornerSquareType)
-    ? (value as CornerSquareType)
-    : DEFAULT_SETTINGS.cornerSquareType;
-}
-
-export function normalizeCornerDotType(value: unknown): CornerDotType {
-  if (value === "leaf") {
-    return "drop";
-  }
-
-  return ACTIVE_CORNER_DOT_TYPES.includes(value as CornerDotType)
-    ? (value as CornerDotType)
-    : DEFAULT_SETTINGS.cornerDotType;
-}
-
 export function getLogoImage(settings: QrSettings): string | undefined {
   if (settings.logoMode === "none") {
     return undefined;
   }
 
-  if (settings.logoMode === "uploaded") {
-    return settings.logoDataUrl;
-  }
-
   return LOGO_ASSETS.find((logo) => logo.id === settings.logoId)?.src ?? LOGO_ASSETS[0].src;
 }
 
-export function mapCornerSquareType(type: CornerSquareType): BaseCornerSquareType {
-  if (type === "square" || type === "dot" || type === "extra-rounded") {
-    return type;
-  }
-
-  if (
-    type === "leaf-left" ||
-    type === "leaf-right" ||
-    type === "drop-square" ||
-    type === "drop-soft" ||
-    type === "drop-left" ||
-    type === "drop-left-soft" ||
-    type === "drop-up-soft" ||
-    type === "drop-corner" ||
-    type === "soft-corner" ||
-    type === "rounded-small" ||
-    type === "rounded-medium" ||
-    type === "rounded-large"
-  ) {
-    return "extra-rounded";
-  }
-
-  return "square";
+export function getPresetById(presetId: string): BrandPreset {
+  return PRESETS.find((preset) => preset.presetId === presetId) ?? PRESETS[0];
 }
 
-export function mapCornerDotType(type: CornerDotType): BaseCornerDotType {
-  if (type === "square" || type === "dot") {
-    return type;
-  }
+export function getPresetLogos(presetId: string): LogoAsset[] {
+  return LOGO_ASSETS.filter((logo) => logo.presetId === presetId);
+}
 
-  if (type === "soft-square") {
-    return "square";
-  }
-
-  return "dot";
+export function getPresetDefaultLogoId(preset: BrandPreset): string {
+  return preset.logoIds[0] ?? DEFAULT_LOGO_ID;
 }
 
 export function buildQrOptions(settings: QrSettings, size = settings.exportSize): Options {
@@ -366,16 +238,16 @@ export function buildQrOptions(settings: QrSettings, size = settings.exportSize)
     margin: Math.round(size * 0.04),
     dotsOptions: {
       color: foregroundColor,
-      type: settings.dotType,
+      type: "square",
       roundSize: true,
     },
     cornersSquareOptions: {
       color: foregroundColor,
-      type: mapCornerSquareType(settings.cornerSquareType),
+      type: "extra-rounded",
     },
     cornersDotOptions: {
       color: foregroundColor,
-      type: mapCornerDotType(settings.cornerDotType),
+      type: "dot",
     },
     backgroundOptions: {
       color: backgroundColor,
@@ -388,4 +260,28 @@ export function buildQrOptions(settings: QrSettings, size = settings.exportSize)
       saveAsBlob: true,
     },
   };
+}
+
+function slugify(value: string): string {
+  return value
+    .replace(/\.[^.]+$/, "")
+    .replace(/[^a-z0-9]+/gi, "-")
+    .replace(/^-+|-+$/g, "")
+    .toLowerCase();
+}
+
+function humanizeLogoName(fileName: string): string {
+  return fileName
+    .replace(/\.[^.]+$/, "")
+    .replace(/^Color=/, "")
+    .replace(/[-_]+/g, " ")
+    .trim();
+}
+
+function getLogoSortRank(logo: LogoAsset): string {
+  if (logo.presetId === "main" && logo.name === "Coral on Pink") {
+    return `${logo.presetId}-00`;
+  }
+
+  return `${logo.presetId}-${logo.name}`;
 }
