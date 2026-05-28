@@ -83,7 +83,7 @@ export type BrandPreset = Pick<
   accentColor: string;
 };
 
-export const STORAGE_KEY = "brand-qr-studio-settings-v2";
+export const STORAGE_KEY = "brand-qr-studio-settings-v3";
 export const DEFAULT_LOGO_ID = "coral-on-pink";
 export const QR_DATA_MAX_BYTES = 1200;
 
@@ -147,8 +147,8 @@ export const PRESETS: BrandPreset[] = [
     backgroundColor: "FFFFFF",
     transparentBackground: false,
     dotType: "square",
-    cornerSquareType: "extra-rounded",
-    cornerDotType: "dot",
+    cornerSquareType: "drop-up-soft",
+    cornerDotType: "cluster",
     logoSize: 0.28,
     logoMargin: 10,
     accentColor: "#ff705f",
@@ -182,7 +182,7 @@ export const PRESETS: BrandPreset[] = [
 ];
 
 export const DEFAULT_SETTINGS: QrSettings = {
-  url: "https://example.com/product",
+  url: "https://flowwow.com/",
   presetId: PRESETS[0].presetId,
   foregroundColor: PRESETS[0].foregroundColor,
   backgroundColor: PRESETS[0].backgroundColor,

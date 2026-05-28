@@ -48,6 +48,10 @@ describe("buildQrOptions", () => {
 
     expect(DEFAULT_SETTINGS.foregroundColor).toBe("370B27");
     expect(DEFAULT_SETTINGS.backgroundColor).toBe("FFFFFF");
+    expect(DEFAULT_SETTINGS.url).toBe("https://flowwow.com/");
+    expect(DEFAULT_SETTINGS.dotType).toBe("square");
+    expect(DEFAULT_SETTINGS.cornerSquareType).toBe("drop-up-soft");
+    expect(DEFAULT_SETTINGS.cornerDotType).toBe("cluster");
     expect(DEFAULT_SETTINGS.logoId).toBe(DEFAULT_LOGO_ID);
     expect(options.dotsOptions?.color).toBe("#370B27");
     expect(options.backgroundOptions?.color).toBe("#FFFFFF");
