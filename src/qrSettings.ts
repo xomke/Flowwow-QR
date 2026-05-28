@@ -83,7 +83,6 @@ export type BrandPreset = Pick<
   accentColor: string;
 };
 
-export const STORAGE_KEY = "brand-qr-studio-settings-v4";
 export const DEFAULT_LOGO_ID = "coral-on-pink";
 export const QR_DATA_MAX_BYTES = 1200;
 
@@ -389,47 +388,4 @@ export function buildQrOptions(settings: QrSettings, size = settings.exportSize)
       saveAsBlob: true,
     },
   };
-}
-
-export function loadSettings(): QrSettings {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) {
-      return DEFAULT_SETTINGS;
-    }
-
-    const parsed = JSON.parse(raw) as Omit<Partial<QrSettings>, "logoMode"> & {
-      logoMode?: LogoMode | "default";
-    };
-    const loaded = {
-      ...DEFAULT_SETTINGS,
-      ...parsed,
-    };
-    const logoMode: LogoMode =
-      parsed.logoMode === "default" ? "library" : (parsed.logoMode ?? DEFAULT_SETTINGS.logoMode);
-
-    return {
-      ...loaded,
-      url: isValidUrl(loaded.url) && isQrDataLengthValid(loaded.url) ? loaded.url : DEFAULT_SETTINGS.url,
-      foregroundColor: normalizeHexColor(loaded.foregroundColor, DEFAULT_SETTINGS.foregroundColor),
-      backgroundColor: normalizeHexColor(loaded.backgroundColor, DEFAULT_SETTINGS.backgroundColor),
-      transparentBackground: Boolean(loaded.transparentBackground),
-      cornerSquareType: normalizeCornerSquareType(loaded.cornerSquareType),
-      cornerDotType: normalizeCornerDotType(loaded.cornerDotType),
-      logoMode,
-      logoId: LOGO_ASSETS.some((logo) => logo.id === loaded.logoId) ? loaded.logoId : DEFAULT_LOGO_ID,
-    };
-  } catch {
-    return DEFAULT_SETTINGS;
-  }
-}
-
-export function saveSettings(settings: QrSettings): void {
-  localStorage.setItem(
-    STORAGE_KEY,
-    JSON.stringify({
-      ...settings,
-      url: isValidUrl(settings.url) && isQrDataLengthValid(settings.url) ? settings.url : DEFAULT_SETTINGS.url,
-    }),
-  );
 }

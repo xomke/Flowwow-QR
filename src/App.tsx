@@ -20,9 +20,7 @@ import {
   getQrDataByteLength,
   isQrDataLengthValid,
   isValidUrl,
-  loadSettings,
   normalizeHexColor,
-  saveSettings,
 } from "./qrSettings";
 import {
   cornerDotShapePath,
@@ -73,7 +71,7 @@ const CORNER_DOT_TYPES: Array<{ value: CornerDotType; label: string }> = [
 ];
 
 export function App() {
-  const [settings, setSettings] = useState<QrSettings>(() => loadSettings());
+  const [settings, setSettings] = useState<QrSettings>(DEFAULT_SETTINGS);
   const [previewSize, setPreviewSize] = useState(760);
   const [uploadName, setUploadName] = useState("Файл не выбран");
   const previewRef = useRef<HTMLDivElement | null>(null);
@@ -86,10 +84,6 @@ export function App() {
 
   const qrOptions = useMemo(() => buildQrOptions(previewSettings, previewSize), [previewSettings, previewSize]);
   const finderExtension = useMemo(() => createFinderShapeExtension(previewSettings), [previewSettings]);
-
-  useEffect(() => {
-    saveSettings(settings);
-  }, [settings]);
 
   useEffect(() => {
     if (!previewRef.current) {
