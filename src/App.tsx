@@ -175,17 +175,6 @@ export function App() {
               aria-label="Предпросмотр QR-кода"
             />
           </div>
-
-          <div className="download-row">
-            <button className="primary-button" type="button" disabled={!urlCanGenerate} onClick={() => download("svg")}>
-              <Download size={18} />
-              Скачать SVG
-            </button>
-            <button className="secondary-button" type="button" disabled={!urlCanGenerate} onClick={() => download("png")}>
-              <Download size={18} />
-              Скачать PNG
-            </button>
-          </div>
         </div>
 
         <aside className="control-pane" aria-label="Настройки QR-кода">
@@ -297,6 +286,16 @@ export function App() {
               value={settings.exportSize}
               onChange={(exportSize) => updateSettings({ exportSize })}
             />
+            <div className="download-row export-download-row">
+              <button className="primary-button" type="button" disabled={!urlCanGenerate} onClick={() => download("svg")}>
+                <Download size={18} />
+                Скачать SVG
+              </button>
+              <button className="secondary-button" type="button" disabled={!urlCanGenerate} onClick={() => download("png")}>
+                <Download size={18} />
+                Скачать PNG
+              </button>
+            </div>
           </section>
         </aside>
       </section>
